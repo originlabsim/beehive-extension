@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beehive Try-On</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <div id="stage">
+    <video id="cam" autoplay muted playsinline></video>
+    <canvas id="out"></canvas>
+    <div id="veil"></div>
+    <div id="guide" hidden><svg viewBox="0 0 200 260"><path d="M100 22c-24 0-42 19-42 44 0 18 9 33 22 40v14c-38 6-66 30-74 66l-3 74h194l-3-74c-8-36-36-60-74-66v-14c13-7 22-22 22-40 0-25-18-44-42-44z"/></svg></div>
+    <div id="msg"><div class="spin"></div><b id="msgTitle">Starting camera…</b><span id="msgSub"></span>
+      <div id="msgActions"></div></div>
+    <div id="pill" hidden></div>
+    <div id="timer" hidden></div>
+    <img id="product" alt="">
+    <div id="bar">
+      <button id="snap" title="Save a photo" disabled><svg viewBox="0 0 24 24"><path d="M9 4l-1.5 2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2.5L15 4H9zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/></svg></button>
+      <button id="compare" title="Hold to see the original camera"><svg viewBox="0 0 24 24"><path d="M11 3h2v18h-2zM4 6h5v2H6v8h3v2H4zM15 6h5v12h-5v-2h3V8h-3z"/></svg></button>
+    </div>
+  </div>
+  <script src="panel.js"></script>
+</body>
+</html>

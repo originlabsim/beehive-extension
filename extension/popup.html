@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: light dark; --accent: #ff5a00; --text: #141414; --muted: #6b6b73; --bg: #fff; --line: #e4e4e7; }
+  @media (prefers-color-scheme: dark) { :root { --text: #f4f4f5; --muted: #a1a1aa; --bg: #17171b; --line: #2a2a30; } }
+  body { margin: 0; width: 280px; background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .w { padding: 16px; display: grid; gap: 14px; }
+  .t { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
+  .t i { width: 10px; height: 10px; border-radius: 3px; background: var(--accent); }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .site { color: var(--muted); font-size: 12px; word-break: break-all; }
+  .sw { position: relative; width: 40px; height: 22px; flex: none; }
+  .sw input { opacity: 0; width: 0; height: 0; }
+  .sw span { position: absolute; inset: 0; border-radius: 999px; background: #c4c4cc; transition: .15s; cursor: pointer; }
+  .sw span::after { content: ""; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: .15s; }
+  .sw input:checked + span { background: var(--accent); }
+  .sw input:checked + span::after { transform: translateX(18px); }
+  button { font: 600 13px system-ui, sans-serif; padding: 9px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer; }
+  .warn { font-size: 12px; color: #dc2626; }
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="t"><i></i>Beehive Try-On</div>
+  <div class="row">
+    <div>Show Try-On buttons<div class="site" id="site"></div></div>
+    <label class="sw"><input id="on" type="checkbox"><span></span></label>
+  </div>
+  <div class="warn" id="warn" hidden>Try-On is off: it needs a Beehive key. Add yours in Settings.</div>
+  <button id="settings">Settings</button>
+</div>
+<script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beehive Try-On settings</title>
+<style>
+  :root { color-scheme: light dark; --accent: #ff5a00; --bg: #f6f6f7; --card: #fff; --text: #141414; --muted: #6b6b73; --line: #e4e4e7; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0d0d0f; --card: #17171b; --text: #f4f4f5; --muted: #a1a1aa; --line: #2a2a30; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 560px; margin: 48px auto; padding: 0 16px; display: grid; gap: 16px; }
+  h1 { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 22px; }
+  h1 i { width: 14px; height: 14px; border-radius: 4px; background: var(--accent); }
+  p.lead { margin: 0; color: var(--muted); }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; gap: 12px; }
+  h2 { margin: 0; font-size: 15px; }
+  label { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+  input { font: inherit; color: var(--text); background: transparent; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; width: 100%; }
+  input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  a { color: inherit; } summary { cursor: pointer; font-size: 13px; color: var(--muted); } details label { margin-top: 8px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  button { font: 600 14px system-ui, sans-serif; padding: 10px 16px; border-radius: 999px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
+  button.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .status { font-size: 13px; color: var(--muted); }
+  .status.ok { color: #16a34a; } .status.bad { color: #dc2626; }
+  video { width: 160px; border-radius: 10px; transform: scaleX(-1); display: none; }
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <h1><i></i>Beehive Try-On</h1>
+    <p class="lead">Try clothes and accessories from any online shop on yourself, live. Click <b>Try-On</b> on a product photo.</p>
+  </div>
+
+  <section>
+    <h2>1. Add your Beehive key</h2>
+    <p class="lead">Try-On buttons appear once a key is saved. Make one in the <a href="https://console.originlabs.im/keys" target="_blank" rel="noopener">console</a>, or <a href="https://www.originlabs.im/waitlist/" target="_blank" rel="noopener">ask for an invite</a>.</p>
+    <label>Beehive key<input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk_live_… (any store) or pk_live_… (your own stores)"></label>
+    <details><summary>Server</summary><label>Address<input id="apiBase" type="url" placeholder="https://www.originlabs.im"></label></details>
+    <div class="row"><button id="save">Save and test</button><span id="connStatus" class="status"></span></div>
+  </section>
+
+  <section>
+    <h2>2. Allow the camera</h2>
+    <p class="lead">Chrome asks once. The camera is only used while a try-on panel is open.</p>
+    <div class="row"><button id="cam" class="ghost">Allow camera</button><span id="camStatus" class="status"></span></div>
+    <video id="preview" muted playsinline></video>
+  </section>
+</main>
+<script src="options.js"></script>
+</body>
+</html>
