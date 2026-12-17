@@ -2,6 +2,10 @@
 
 **Try on clothes from any online store, live, with your own camera.**
 
+![A product page with a Try-On button on the photo and the try-on panel open. A woman in the panel is wearing the navy rain jacket from the page.](docs/try-on.jpg)
+
+*Shown on our [demo shop](https://github.com/originlabsim/beehive-demo-shop). The person is AI-generated. The jacket was put on by Beehive; the result was recorded earlier and is played back here.*
+
 The extension adds a **Try-On** button to product photos on the stores you visit. Press it, and the item appears on you in live video. Press another photo to switch. Only you see the buttons; the store doesn't have to do anything.
 
 It works best with clothes, glasses, hats and jewellery, on photos that show one item.
@@ -27,6 +31,8 @@ For Chrome 110 or newer. Other browsers built on Chromium, such as Edge and Brav
 2. Open `chrome://extensions` and switch on **Developer mode** (top right).
 3. Press **Load unpacked** and pick the **`extension`** folder inside.
 4. The settings page opens. Paste your key, press **Save and test**, then **Allow camera**.
+
+<img src="docs/settings.jpg" width="480" alt="The settings page: add your Beehive key, then allow the camera.">
 
 Now open any store and press **Try-On** on a product photo.
 
