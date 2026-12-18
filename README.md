@@ -80,4 +80,4 @@ Have your own store? It can offer Try-On to every visitor with one line of code:
 
 ## Licence
 
-Apache-2.0. Made by [Origin Labs](https://www.originlabs.im).
+Apache-2.0. Made by [Origin Labs](https://www.originlabs.im), who build [real-time virtual try-on](https://www.originlabs.im/virtual-try-on/) for online stores.
